@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Lumina - Parmaklarınızla havaya yazı yazın. Webcam tabanlı el takibi ile interaktif yazı deneyimi.">
+    <title>Lumina</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Lumina" />
+    <link rel="manifest" href="/favicon/site.webmanifest" />
+</head>
+
+<body>
+    <div id="app">
+        <div id="camera-container">
+            <video id="webcam" autoplay playsinline></video>
+            <canvas id="draw-canvas"></canvas>
+            <canvas id="skeleton-canvas"></canvas>
+        </div>
+
+        <div id="toolbar">
+            <button id="btn-clear" title="Temizle">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 6h18" />
+                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                    <line x1="10" y1="11" x2="10" y2="17" />
+                    <line x1="14" y1="11" x2="14" y2="17" />
+                </svg>
+            </button>
+            <div id="color-picker">
+                <button class="color-swatch active" data-color="#FFD700" style="background:#FFD700;"
+                    title="Altın"></button>
+                <button class="color-swatch" data-color="#FF3860" style="background:#FF3860;" title="Kırmızı"></button>
+                <button class="color-swatch" data-color="#00F5D4" style="background:#00F5D4;" title="Turkuaz"></button>
+                <button class="color-swatch" data-color="#7B61FF" style="background:#7B61FF;" title="Mor"></button>
+                <button class="color-swatch" data-color="#FFFFFF" style="background:#FFFFFF;" title="Beyaz"></button>
+            </div>
+            <div id="stroke-control">
+                <input type="range" id="stroke-size" min="2" max="16" value="5">
+            </div>
+        </div>
+
+        <div id="status-indicator">
+            <div id="status-dot"></div>
+            <span id="status-text">Kamera bekleniyor...</span>
+        </div>
+
+        <div id="gesture-indicator"></div>
+
+        <div id="loading-overlay">
+            <div class="loader-ring"></div>
+            <p>Lumina yükleniyor...</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
